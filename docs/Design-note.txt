@@ -56,11 +56,11 @@ Contact
 
 THREE THINGS I'D CHANGE ON FALCONINCENTIVES.COM TODAY
 
-1. Remove the "0+" counters on the About page. Empty numbers hurt trust more than having no numbers.
+1. Use one main button instead of several. "See how we work", "Explore our modules", "Connect with us" and "Book a walkthrough" compete with each other. One "Get Started" makes the next step clear.
 
-2. Use one clear name and one product map for Ascent. Right now it is called "New", "Early Access" and "Platform", mixed with free tools and services, so a buyer can't tell what they would be buying.
+2. Cut the text. The site today is very text-heavy and hard to understand quickly. That much text helps SEO, but it doesn't work for a real visitor who wants to know what Falcon Incentives does.
 
-3. Use one main button instead of several. "See how we work", "Explore our modules", "Connect with us" and "Book a walkthrough" compete with each other. One "Get Started" makes the next step clear.
+3. Use one clear name and one product map for Ascent. Right now it is called "New", "Early Access" and "Platform", mixed with free tools and services, so a buyer can't tell what they would be buying.
 
 
 TRADE-OFFS
