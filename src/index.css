@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0B1F3A;
+  --color-navy-mid: #152E52;
+  --color-gold: #C8932A;
+  --color-gold-pale: #FDF3E3;
+  --color-cream: #FAFAF7;
+  --color-muted: #5A6A7E;
+  /* Darker gold for small text on light backgrounds (brand gold is 2.9:1 on white). Suggested in note. */
+  --color-gold-ink: #8A6014;
+  --color-line: rgb(11 31 58 / 0.12);
+  --color-line-strong: rgb(11 31 58 / 0.22);
+  --color-line-dark: rgb(255 255 255 / 0.12);
+
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    @apply bg-white font-sans text-navy antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 96, "wdth" 92;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  h3, h4 { font-variation-settings: "opsz" 32, "wdth" 96; letter-spacing: -0.012em; line-height: 1.2; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--color-gold-pale); color: var(--color-navy); }
+}
+
+@layer utilities {
+  .num { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
+  /* Oversized editorial display type for focus lines. */
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 96, "wdth" 86;
+    font-weight: 500;
+    letter-spacing: -0.032em;
+    line-height: 0.94;
+  }
+  .display-num {
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 96, "wdth" 80;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 0.85;
+    font-variant-numeric: lining-nums;
+  }
+  .shadow-lift {
+    box-shadow:
+      0 1px 0 rgb(11 31 58 / 0.04),
+      0 12px 24px -12px rgb(11 31 58 / 0.18),
+      0 40px 80px -24px rgb(11 31 58 / 0.32);
+  }
+}
+
+/* One orchestrated moment: the hero statement writes itself in, line by line. */
+@keyframes line-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rule-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.stmt-line { opacity: 0; animation: line-in 0.55s var(--ease-out-quint) forwards; }
+.stmt-rule { transform-origin: left; transform: scaleX(0); animation: rule-draw 0.7s var(--ease-out-quint) forwards; }
+
+/* Hero backdrop: bars grow in, then breathe; a reading line sweeps; figures surface and fade. */
+@keyframes bar-in { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes bar-breathe { from { transform: scaleY(1); } to { transform: scaleY(var(--b, 0.86)); } }
+.hero-bar {
+  transform-origin: bottom;
+  animation:
+    bar-in 1.6s var(--ease-out-quint) var(--d) both,
+    bar-breathe var(--t) ease-in-out calc(var(--d) + 1.6s) infinite alternate;
+}
+@keyframes sweep {
+  0% { left: -2%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: 102%; opacity: 0; }
+}
+.hero-sweep { animation: sweep 11s cubic-bezier(0.45, 0, 0.55, 1) 1.8s infinite; opacity: 0; }
+@keyframes tag-cycle {
+  0% { opacity: 0; transform: translate(-50%, calc(-50% + 10px)); }
+  5% { opacity: 1; transform: translate(-50%, -50%); }
+  27% { opacity: 1; transform: translate(-50%, -50%); }
+  33% { opacity: 0; transform: translate(-50%, calc(-50% - 8px)); }
+  100% { opacity: 0; transform: translate(-50%, calc(-50% - 8px)); }
+}
+.hero-tag { opacity: 0; transform: translate(-50%, -50%); animation: tag-cycle var(--cycle) var(--ease-out-quint) var(--delay) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-bar { animation: none; }
+  .hero-sweep { animation: none; opacity: 0; }
+  .hero-tag { animation: none; opacity: 0; }
+  .hero-tag:nth-child(2), .hero-tag:nth-child(5) { opacity: 1; }
+  .stmt-line, .stmt-rule { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
