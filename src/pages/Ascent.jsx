@@ -1,6 +1,7 @@
-import { Button, Check, Container, DummyTag, TextLink } from '../components/ui.jsx'
+import { useEffect, useRef, useState } from 'react'
+import { Button, Container, DummyTag, TextLink } from '../components/ui.jsx'
 import { Lines, Reveal, draw, useInView } from '../components/motion.jsx'
-import { ApprovalQueue, Diagnostics, PayoutStatement, QuotaView, Switcher, TieOut } from '../visuals/Screens.jsx'
+import { ApprovalQueue, Diagnostics, PayoutRun, PayoutStatement, QuotaView, Switcher, TieOut } from '../visuals/Screens.jsx'
 import { AllocationBars, Histogram, PayoutCurve } from '../visuals/Charts.jsx'
 import { TwoWays } from './Home.jsx'
 
@@ -40,18 +41,19 @@ function Hero() {
           </Reveal>
         </div>
 
-        <Reveal delay={300} className="mt-16 rounded-[18px] bg-navy-mid p-2 shadow-lift ring-1 ring-white/10 sm:mt-24 sm:p-3">
-          <div className="flex items-center justify-between px-3 pb-1 pt-2 sm:px-4">
-            <p className="font-display text-[0.9375rem] font-semibold text-white">Ascent</p>
-            <p className="text-[0.75rem] text-white/50">North America · FY2026</p>
+        <Reveal delay={300} className="mt-16 rounded-[22px] bg-navy-mid p-2 shadow-lift ring-1 ring-white/10 sm:mt-24 sm:p-3">
+          <div className="flex items-center justify-between px-3 pb-3 pt-2 sm:px-5 sm:pt-3">
+            <img src="/brand/icon-white.png" alt="" className="h-5 w-auto opacity-90" />
+            <p className="text-[0.75rem] text-white/45">FY2026 · North America</p>
           </div>
           <Switcher
             dark
+            auto={7000}
             className="px-1 sm:px-2"
             tabs={[
-              { label: 'QuotaBridge', sub: 'Quota and territory planning', render: () => <QuotaView /> },
-              { label: 'Falcon ICM', sub: 'Calculation and approvals', render: () => <ApprovalQueue /> },
-              { label: 'SalesComp Edge', sub: 'Plan diagnostics', render: () => <Diagnostics /> },
+              { label: 'QuotaBridge', sub: 'Quota and territory planning', render: (on) => <QuotaView active={on} /> },
+              { label: 'Falcon ICM', sub: 'Calculation and approvals', render: (on) => <PayoutRun active={on} /> },
+              { label: 'SalesComp Edge', sub: 'Plan diagnostics', render: (on) => <Diagnostics active={on} /> },
             ]}
           />
         </Reveal>
@@ -67,55 +69,102 @@ const modules = [
     name: 'QuotaBridge',
     what: 'Quota and territory planning',
     does: ['Top-down and bottom-up allocation', 'Manager changes within set limits', 'Quota letters and change history'],
-    chart: <AllocationBars />,
-    caption: 'FY2026 quota by region, $48.0M allocated',
+    chart: (dark) => <AllocationBars dark={dark} big />,
+    caption: 'FY2026 quota by region',
+    figure: '$48.0M allocated',
   },
   {
     name: 'Falcon ICM',
     what: 'Incentive calculation and payout statements',
     does: ['Plan versions with version control', 'Exception queue with tiered approvals', 'A statement for every seller'],
-    chart: <PayoutCurve />,
-    caption: 'AE plan payout curve, three tiers',
+    chart: (dark) => <PayoutCurve dark={dark} />,
+    caption: 'AE plan payout curve',
+    figure: 'Three tiers',
   },
   {
     name: 'SalesComp Edge',
     what: 'Compensation plan diagnostics',
     does: ['Attainment by role and region', 'Payouts compared with performance', 'Standard plan-review views'],
-    chart: <Histogram />,
-    caption: '49 sellers by attainment, Q1–Q3',
+    chart: (dark) => <Histogram dark={dark} h="h-56" />,
+    caption: 'Sellers by attainment, Q1–Q3',
+    figure: '26 of 49 at target',
   },
 ]
 
+/* Desktop: the text scrolls, the chart panel stays put and redraws for each module.
+   Phones: each module carries its own chart. */
 function Modules() {
+  const [active, setActive] = useState(0)
+  const blocks = useRef([])
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(Number(e.target.dataset.i))),
+      { rootMargin: '-48% 0px -48% 0px' },
+    )
+    blocks.current.forEach((el) => el && io.observe(el))
+    return () => io.disconnect()
+  }, [])
+  const m = modules[active]
+
   return (
-    <section id="modules" className="scroll-mt-16 bg-white pb-24 pt-28 sm:pb-36 sm:pt-40">
+    <section id="modules" className="scroll-mt-16 bg-white py-24 sm:py-32 lg:py-20">
       <Container>
-        <div className="border-t border-navy">
-          {modules.map((m, i) => (
-            <div key={m.name} className="grid gap-10 border-b border-line-strong py-14 lg:grid-cols-12 lg:gap-10 lg:py-20">
-              <div className="lg:col-span-5">
-                <Lines className="display text-[3rem] text-navy sm:text-[4.25rem]" lines={[m.name]} />
-                <Reveal delay={150}>
-                  <p className="mt-3 text-lg text-muted">{m.what}</p>
-                  <ul className="mt-10 space-y-3">
-                    {m.does.map((d) => (
-                      <li key={d} className="flex items-center gap-3">
-                        <span aria-hidden className="h-px w-5 bg-gold" />
+        <div className="lg:grid lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            {modules.map((mod, i) => (
+              <article
+                key={mod.name}
+                className="border-t border-line-strong py-14 first:border-navy lg:flex lg:min-h-[76vh] lg:flex-col lg:justify-center lg:border-0 lg:py-0 lg:transition-opacity lg:duration-700"
+                style={{ '--o': active === i ? 1 : 0.18 }}
+              >
+                <div data-i={i} ref={(el) => (blocks.current[i] = el)} className="lg:opacity-[var(--o)] lg:transition-opacity lg:duration-700">
+                  <Lines as="h2" className="display text-[3rem] text-navy sm:text-[4.5rem] lg:text-[5rem]" lines={[mod.name]} />
+                  <p className="mt-4 text-lg text-muted">{mod.what}</p>
+                  <ul className="mt-10 space-y-3.5">
+                    {mod.does.map((d) => (
+                      <li key={d} className="flex items-center gap-3 text-[1.0625rem]">
+                        <span aria-hidden className="h-px w-6 bg-gold" />
                         {d}
                       </li>
                     ))}
                   </ul>
-                </Reveal>
-              </div>
-              <Reveal delay={i * 60} className="rounded-[16px] bg-cream p-6 ring-1 ring-line sm:p-10 lg:col-span-6 lg:col-start-7">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-[0.875rem] font-semibold text-navy">{m.caption}</p>
-                  <DummyTag />
                 </div>
-                <div className="mt-8">{m.chart}</div>
-              </Reveal>
+                <Reveal className="mt-10 rounded-[18px] bg-navy p-6 text-white sm:p-8 lg:hidden">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <p className="text-[0.8125rem] text-white/55">{mod.caption}</p>
+                      <p className="display mt-1 text-[1.75rem]">{mod.figure}</p>
+                    </div>
+                    <DummyTag dark />
+                  </div>
+                  <div className="mt-8">{mod.chart(true)}</div>
+                </Reveal>
+              </article>
+            ))}
+          </div>
+
+          <div className="hidden lg:col-span-7 lg:block">
+            <div className="sticky top-[calc(50vh-17.5rem)] flex h-[35rem] flex-col rounded-[24px] bg-navy p-10 text-white shadow-lift">
+              <div className="flex items-start justify-between gap-6">
+                <div key={active} className="panel-in">
+                  <p className="text-[0.875rem] text-white/55">{m.caption}</p>
+                  <p className="display mt-2 text-[2.5rem]">{m.figure}</p>
+                </div>
+                <DummyTag dark />
+              </div>
+              <div className="flex flex-1 items-center">
+                <div key={active} className="w-full">{m.chart(true)}</div>
+              </div>
+              {/* where you are in the three modules */}
+              <div className="flex gap-2" aria-hidden>
+                {modules.map((mod, i) => (
+                  <span key={mod.name} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/12">
+                    <span className={`block h-full origin-left bg-gold transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${i <= active ? 'scale-x-100' : 'scale-x-0'}`} />
+                  </span>
+                ))}
+              </div>
             </div>
-          ))}
+          </div>
         </div>
       </Container>
     </section>
@@ -188,8 +237,8 @@ function UserViews() {
           <Switcher
             tabs={[
               { label: 'Seller', sub: 'Payout statement', render: () => <div className="max-w-3xl"><PayoutStatement /></div> },
-              { label: 'Compensation admin', sub: 'Exceptions and approvals', render: () => <ApprovalQueue /> },
-              { label: 'Finance', sub: 'Tie-out to source', render: () => <TieOut /> },
+              { label: 'Compensation admin', sub: 'Exceptions and approvals', render: (on) => <ApprovalQueue active={on} /> },
+              { label: 'Finance', sub: 'Tie-out to source', render: (on) => <TieOut active={on} /> },
             ]}
           />
         </Reveal>
@@ -209,7 +258,15 @@ const rows = [
   ['Seller payout statements', 'Your team', 'Falcon Incentives'],
 ]
 
+const US = 'Falcon Incentives'
+const ways = [
+  { col: 1, t: 'Your team runs it' },
+  { col: 2, t: 'Fully managed by us' },
+]
+
 function WhoDoesWhat() {
+  const [ref, on] = useInView({ threshold: 0.2 })
+  const ease = 'cubic-bezier(0.22,1,0.36,1)'
   return (
     <section className="bg-white py-24 sm:py-32">
       <Container>
@@ -217,33 +274,57 @@ function WhoDoesWhat() {
           <Lines className="display text-[2.5rem] text-navy sm:text-[3.5rem]" lines={['Who does what,', 'each period']} />
           <TextLink to="/get-started">Talk through both</TextLink>
         </div>
-        <Reveal className="mt-12 overflow-x-auto">
-          <table className="w-full min-w-[36rem] border-t border-navy text-left">
-            <thead>
-              <tr className="text-[0.8125rem] text-muted">
-                <th className="py-4 pr-6 font-semibold">Task</th>
-                <th className="py-4 pr-6 font-semibold">Your team runs it</th>
-                <th className="py-4 font-semibold">Fully managed by us</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r[0]} className="border-t border-line-strong">
-                  <th scope="row" className="py-5 pr-6 text-[1.0625rem] font-medium">{r[0]}</th>
-                  {[r[1], r[2]].map((c, j) => (
-                    <td key={j} className="py-5 pr-6">
-                      <span className="inline-flex items-center gap-2 text-[0.9375rem]">
-                        <Check className={`size-3.5 ${c === 'Your team' ? 'text-navy' : 'text-gold-ink'}`} />
-                        {c}
-                      </span>
-                    </td>
-                  ))}
-                </tr>
+
+        <div ref={ref} className="mt-14 border-t border-navy">
+          {/* the two ways, side by side and equal */}
+          <div className="grid grid-cols-2 gap-x-4 py-8 sm:grid-cols-[1.3fr_1fr_1fr] sm:gap-x-8">
+            <span className="hidden sm:block" />
+            {ways.map((w, k) => {
+              const ours = rows.filter((r) => r[w.col] === US).length
+              return (
+                <div key={w.t}>
+                  <p className="display text-[1.625rem] text-navy sm:text-[2.25rem]">{w.t}</p>
+                  <div className="mt-5 flex h-2 gap-[3px] overflow-hidden rounded-full">
+                    <span className="h-full origin-left rounded-l-full bg-gold" style={{ width: `${((rows.length - ours) / rows.length) * 100}%`, transform: on ? 'scaleX(1)' : 'scaleX(0)', transition: `transform 1000ms ${ease} ${200 + k * 150}ms` }} />
+                    <span className="h-full origin-left rounded-r-full bg-navy" style={{ width: `${(ours / rows.length) * 100}%`, transform: on ? 'scaleX(1)' : 'scaleX(0)', transition: `transform 1000ms ${ease} ${500 + k * 150}ms` }} />
+                  </div>
+                  <dl className="num mt-3 grid gap-1 text-[0.8125rem] text-muted sm:flex sm:gap-5">
+                    <div className="flex items-center gap-2"><span className="size-2 rounded-full bg-gold" /><dt>Your team</dt><dd className="font-semibold text-navy">{rows.length - ours}</dd></div>
+                    <div className="flex items-center gap-2"><span className="size-2 rounded-full bg-navy" /><dt>Falcon Incentives</dt><dd className="font-semibold text-navy">{ours}</dd></div>
+                  </dl>
+                </div>
+              )
+            })}
+          </div>
+
+          {rows.map((r, i) => (
+            <div
+              key={r[0]}
+              className="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-line-strong py-5 sm:grid-cols-[1.3fr_1fr_1fr] sm:items-center sm:gap-x-8"
+              style={{ opacity: on ? 1 : 0, transform: on ? 'none' : 'translateY(8px)', transition: `opacity 600ms ${ease} ${600 + i * 90}ms, transform 600ms ${ease} ${600 + i * 90}ms` }}
+            >
+              <p className="col-span-2 text-[1.0625rem] font-medium text-navy sm:col-span-1">{r[0]}</p>
+              {[r[1], r[2]].map((who, j) => (
+                <Who key={j} who={who} />
               ))}
-            </tbody>
-          </table>
-        </Reveal>
+            </div>
+          ))}
+        </div>
       </Container>
     </section>
+  )
+}
+
+function Who({ who }) {
+  const us = who === US
+  return (
+    <span
+      className={`inline-flex items-center gap-2 justify-self-start whitespace-nowrap rounded-full px-3.5 py-1.5 text-[0.8125rem] font-medium sm:text-[0.875rem] ${
+        us ? 'bg-navy text-white' : 'bg-gold-pale text-navy ring-1 ring-inset ring-gold/35'
+      }`}
+    >
+      <span className={`size-1.5 rounded-full ${us ? 'bg-gold' : 'bg-navy'}`} />
+      {who}
+    </span>
   )
 }

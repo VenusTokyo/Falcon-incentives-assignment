@@ -71,15 +71,15 @@ export function PayoutCurve({ dark = false, className = '', marker = 137.5 }) {
 const regions = [
   ['West', 14.6, 14.4], ['Central', 8.4, 8.6], ['East', 16.9, 16.8], ['Canada', 5.1, 5.2], ['Federal', 3.0, 3.0],
 ]
-export function AllocationBars({ dark = false }) {
+export function AllocationBars({ dark = false, big = false }) {
   const [ref, on] = useInView({ threshold: 0.35 })
   const max = 18
   return (
-    <div ref={ref} className="space-y-3.5" role="img" aria-label="Quota allocated by region against the top-down target, all within 5%. Dummy data.">
+    <div ref={ref} className={big ? 'space-y-6' : 'space-y-3.5'} role="img" aria-label="Quota allocated by region against the top-down target, all within 5%. Dummy data.">
       {regions.map(([r, v, td], i) => (
-        <div key={r} className="grid grid-cols-[4.5rem_1fr_3.25rem] items-center gap-3 text-[0.8125rem]">
+        <div key={r} className={`grid items-center gap-3 ${big ? 'grid-cols-[5rem_1fr_4rem] text-[0.9375rem]' : 'grid-cols-[4.5rem_1fr_3.25rem] text-[0.8125rem]'}`}>
           <span className={dark ? 'text-white/70' : 'text-muted'}>{r}</span>
-          <span className={`relative h-2.5 rounded-full ${dark ? 'bg-white/10' : 'bg-navy/[0.07]'}`}>
+          <span className={`relative rounded-full ${big ? 'h-3.5' : 'h-2.5'} ${dark ? 'bg-white/10' : 'bg-navy/[0.07]'}`}>
             <span
               className={`absolute inset-y-0 left-0 rounded-full ${dark ? 'bg-white' : 'bg-navy'}`}
               style={{ width: on ? `${(v / max) * 100}%` : '0%', transition: `width 1300ms ${ease} ${150 + i * 110}ms` }}
@@ -102,11 +102,11 @@ export function AllocationBars({ dark = false }) {
 
 /* ---------- Attainment histogram (SalesComp Edge) ---------- */
 const bins = [['<50', 3], ['50–75', 6], ['75–100', 14], ['100–125', 15, 1], ['125–150', 8, 1], ['>150', 3, 1]]
-export function Histogram({ dark = false }) {
+export function Histogram({ dark = false, h = 'h-40' }) {
   const [ref, on] = useInView({ threshold: 0.35 })
   return (
     <div ref={ref} role="img" aria-label="Sellers by attainment: 23 below target, 26 at or above. Dummy data.">
-      <div className="flex h-40 items-end gap-2">
+      <div className={`flex ${h} items-end gap-2`}>
         {bins.map(([b, n, hit], i) => (
           <div key={b} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
             <span className={`num text-[0.75rem] font-semibold ${dark ? 'text-white' : ''}`} style={{ opacity: on ? 1 : 0, transition: `opacity 500ms ${ease} ${700 + i * 90}ms` }}>{n}</span>

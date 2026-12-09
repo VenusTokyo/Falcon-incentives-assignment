@@ -101,7 +101,23 @@
 }
 .hero-tag { opacity: 0; transform: translate(-50%, -50%); animation: tag-cycle var(--cycle) var(--ease-out-quint) var(--delay) infinite; }
 
+/* A panel arriving: soft rise */
+@keyframes panel-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.panel-in { animation: panel-in 700ms cubic-bezier(0.22,1,0.36,1) both; }
+
+/* Switcher: the active tab fills a gold line, then moves on */
+@keyframes tab-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.tab-progress { transform-origin: left; animation: tab-progress var(--dur, 7000ms) linear forwards; }
+
+/* The step that is waiting on someone */
+@keyframes soft-pulse {
+  0% { box-shadow: 0 0 0 0 rgb(200 147 42 / 0.45); }
+  70%, 100% { box-shadow: 0 0 0 8px rgb(200 147 42 / 0); }
+}
+.pulse-gold { animation: soft-pulse 2.4s ease-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
+  .pulse-gold, .panel-in { animation: none; }
   html { scroll-behavior: auto; }
   .hero-bar { animation: none; }
   .hero-sweep { animation: none; opacity: 0; }
