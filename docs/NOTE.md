@@ -12,7 +12,9 @@ I designed for a Head of Sales Compensation or RevOps leader opening the link fr
 3. **The two ways to work are exact equals.** "Your team runs it" and "Fully managed by us" have the same size, weight and structure. On Ascent, a side-by-side "who does what" shows which of six tasks each side owns. Neither way is ranked or priced.
 
 ## Where I changed or overrode the AI's output
-`[Write this in your own words. Possible examples: copy you rewrote, layout choices you rejected, wording you made more specific.]`
+I focused on typography to bring the ideas forward, so a visitor sees what Falcon Incentives actually does at a glance. The AI's first output was text-heavy and looked much like the current site. It copied many of that site's elements. I overrode it with large type and far fewer words.
+
+I also replaced its tables with explainer graphs and illustrations that someone outside sales compensation can follow, backed by simple, to-the-point text. I found that simpler text works better than a text-heavy, detailed page: a senior buyer gets the point in seconds and can still check the numbers.
 
 ## How this compares with falconincentives.com today
 | | Live site | This version |
