@@ -11,7 +11,7 @@ export default function GetStarted() {
   const [sent, setSent] = useState(null)
   return (
     <>
-      <section id="form" className="bg-cream pb-24 pt-32 sm:pb-32 sm:pt-40 lg:pt-48">
+      <section id="form" className="bg-cream pb-24 pt-28 sm:pb-32 sm:pt-36 lg:pt-40">
         <Container>{sent ? <Sent {...sent} /> : <Form onSent={setSent} />}</Container>
       </section>
       <NextSteps />
@@ -47,7 +47,20 @@ function Form({ onSent }) {
         onSent({ name: String(f.get('name')).trim().split(' ')[0], email: f.get('email') })
       }}
     >
-      <Reveal>
+      <div className="mb-14 flex flex-col gap-5 border-b border-navy/15 pb-10 sm:mb-16 lg:flex-row lg:items-end lg:justify-between">
+        <Lines
+          as="h1"
+          immediate
+          delay={80}
+          className="display text-[3.75rem] text-navy sm:text-[5.5rem] lg:text-[7.5rem]"
+          lines={['Get Started']}
+        />
+        <Reveal immediate delay={350}>
+          <p className="max-w-xs text-lg text-muted lg:mb-3 lg:max-w-[17rem] lg:text-right">Tell us a little about you, and we’ll set up a first call.</p>
+        </Reveal>
+      </div>
+
+      <Reveal immediate delay={450}>
         <p className="display text-[2.125rem] leading-[1.35] text-navy sm:text-[3rem] lg:text-[3.75rem] lg:leading-[1.3]">
           My name is <Blank label="Your name" name="name" autoComplete="name" placeholder="your name" width="9.5ch" />,
           I work in{' '}
