@@ -1,6 +1,6 @@
 DESIGN NOTE: FALCON INCENTIVES, HOME AND ASCENT
 
-Start: __:__    Finish: __:__    Live link: [link]
+Start: 19:00 IST    Finish: 20:26 IST    Live link: [link]
 Built: Home (desktop and mobile), Ascent (desktop and mobile), and Get Started (the optional page). Stack: React, Tailwind and Vite.
 
 
