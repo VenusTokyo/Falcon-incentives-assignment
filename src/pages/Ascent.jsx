@@ -145,7 +145,7 @@ function PlanCycle() {
         <div ref={ref} className="relative mt-20">
           {/* the thread that joins every step */}
           <svg aria-hidden viewBox="0 0 100 2" preserveAspectRatio="none" className="absolute left-0 right-0 top-[1.4rem] hidden h-[2px] w-full lg:block">
-            <path d="M0,1 L100,1" pathLength="1" stroke="#C8932A" strokeWidth="2" vectorEffect="non-scaling-stroke" style={draw(on, 100, 2200)} />
+            <path d="M0,1 L100,1" pathLength="1" stroke="#C8932A" strokeWidth="2" style={draw(on, 100, 2200)} />
           </svg>
           <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
             {cycle.map((c, i) => (

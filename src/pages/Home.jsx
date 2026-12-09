@@ -166,13 +166,13 @@ function TraceSection() {
             lineClass={['', 'lg:pl-[8vw]', 'text-gold']}
           />
           <Reveal className="lg:col-span-4 lg:pb-3">
-            <p className="max-w-xs text-white/65">One seller’s Q3 payout, traced to the files it came from.</p>
+            <p className="max-w-xs text-lg text-white/65">One seller’s Q3 payout, worked out in the open.</p>
           </Reveal>
         </div>
-        <div className="mt-16 lg:mt-24">
+        <div className="mt-16 lg:mt-20">
           <Trace />
         </div>
-        <Reveal className="mt-8 flex justify-end">
+        <Reveal className="mt-12 flex justify-end">
           <DummyTag dark />
         </Reveal>
       </Container>
