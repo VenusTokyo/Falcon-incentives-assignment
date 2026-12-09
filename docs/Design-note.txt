@@ -11,9 +11,9 @@ I designed for a Head of Sales Compensation or RevOps leader opening the link fr
 
 THREE DECISIONS I'M MOST SURE OF
 
-1. Show the work, don't claim it. On Home, one seller's Q3 payout is worked out in the open: credited bookings ÷ target = attainment → payout. Each figure counts up in turn with the file it came from underneath, then the approvals draw in. On Ascent, the product views are charts, not tables. They show quota split by region, manager changes against a ±5% limit, the payout run as a timeline, and each finance total tied to its source. Everything is labelled dummy data.
+1. Big type, few words, one action. Each section has one oversized line and little else. Every page leads to a single "Get Started", and the Get Started form reads as one sentence to complete ("My name is ___, I work in ___…") rather than a stack of boxes.
 
-2. Big type, few words, one action. Each section has one oversized line and little else. Every page leads to a single "Get Started", and the Get Started form reads as one sentence to complete ("My name is ___, I work in ___…") rather than a stack of boxes.
+2. Show the work, don't claim it. On Home, one seller's Q3 payout is worked out in the open: credited bookings ÷ target = attainment → payout. Each figure counts up in turn with the file it came from underneath, then the approvals draw in. On Ascent, the product views are charts, not tables. They show quota split by region, manager changes against a ±5% limit, the payout run as a timeline, and each finance total tied to its source. Everything is labelled dummy data.
 
 3. The two ways to work are exact equals. "Your team runs it" and "Fully managed by us" have the same size, weight and structure. On Ascent, a side-by-side "who does what" shows which of six tasks each side owns. Neither way is ranked or priced.
 
@@ -69,6 +69,7 @@ TRADE-OFFS
 
 - The Get Started form shows a success state but isn't connected to a backend yet.
 - The founder photo and name, client logos, quotes and the response time are marked placeholders. The live contact page already promises a reply "within two business days", so that placeholder can be filled once confirmed.
+- I kept the brief's color palette as given. If it were my call, I would change the palette a bit.
 - Brand gold (#C8932A) only reaches 2.9:1 contrast on white. I used a darker gold-ink (#8A6014) for small gold text on light backgrounds, and kept brand gold for rules, buttons and text on navy. I'd suggest adding gold-ink to the palette.
 - Honest numbers only. The big figures on Home are 15+ years, 5 services and 3 modules, all from the brief. Product figures are invented, labelled as dummy data, and kept consistent across pages (the same seller, quota and payout totals appear everywhere).
 - I dropped small section labels so the large type carries each section. The cost is less scanning help for readers who skim.
