@@ -13,4 +13,4 @@ Deploy: `npx vercel` from this folder (`vercel.json` routes every path to the ap
 - Founder name and photo: `src/content.js`. Put the photo in `public/brand/`.
 - Brand tokens: `src/index.css` (`@theme`).
 - Product screens (all dummy data): `src/visuals/`.
-- Screenshots: `screenshots/`. Note: `docs/NOTE.md`.
+- Screenshots: `screenshots/`. Design note: `docs/Design-note.txt`.
