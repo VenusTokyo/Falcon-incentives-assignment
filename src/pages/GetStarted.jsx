@@ -11,53 +11,11 @@ export default function GetStarted() {
   const [sent, setSent] = useState(null)
   return (
     <>
-      <Hero />
-      <section id="form" className="scroll-mt-16 bg-cream py-24 sm:py-32">
+      <section id="form" className="bg-cream pb-24 pt-32 sm:pb-32 sm:pt-40 lg:pt-48">
         <Container>{sent ? <Sent {...sent} /> : <Form onSent={setSent} />}</Container>
       </section>
       <NextSteps />
     </>
-  )
-}
-
-/* ---------------------------------------------------------------- Hero */
-
-function Hero() {
-  return (
-    <section className="relative isolate flex min-h-[78svh] flex-col overflow-hidden bg-navy text-white">
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 [background-image:linear-gradient(rgb(255_255_255/0.035)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.035)_1px,transparent_1px)] [background-size:96px_96px] [mask-image:linear-gradient(to_bottom,transparent,black_35%,black_75%,transparent)]"
-      />
-      <Container className="flex flex-1 flex-col pb-8 pt-36 lg:pb-10 lg:pt-44">
-        <Lines
-          as="h1"
-          immediate
-          delay={120}
-          step={140}
-          className="display text-[3.4rem] sm:text-[5.5rem] lg:text-[min(8.6vw,8.75rem)]"
-          lines={['Start with', 'a conversation.']}
-          lineClass={['', 'lg:pl-[12vw] text-gold']}
-        />
-        <div className="mt-auto grid gap-6 border-t border-white/15 pt-6 sm:grid-cols-3 sm:items-end">
-          <Reveal immediate delay={600}><p className="text-white/70">A few short questions about your sales compensation.</p></Reveal>
-          <Reveal immediate delay={700}>
-            <p className="text-white/70">
-              Or write to{' '}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="text-white underline decoration-gold decoration-2 underline-offset-[6px]">{CONTACT_EMAIL}</a>
-            </p>
-          </Reveal>
-          <Reveal immediate delay={800} className="sm:text-right">
-            <a href="#form" className="inline-flex items-center gap-2 font-semibold text-white">
-              Begin
-              <svg viewBox="0 0 24 24" className="size-5 animate-bounce text-gold motion-reduce:animate-none" fill="none" aria-hidden>
-                <path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
-          </Reveal>
-        </div>
-      </Container>
-    </section>
   )
 }
 
@@ -158,7 +116,10 @@ function Form({ onSent }) {
       </div>
 
       <Reveal className="mt-16 flex flex-col-reverse items-start justify-between gap-6 border-t border-navy/15 pt-10 sm:flex-row sm:items-center">
-        <p className="max-w-sm text-[0.9375rem] text-muted">We use these details only to reply to you.</p>
+        <p className="max-w-md text-[0.9375rem] text-muted">
+          We use these details only to reply to you. Or write to{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-navy underline decoration-gold decoration-2 underline-offset-4">{CONTACT_EMAIL}</a>
+        </p>
         <button
           type="submit"
           className="group inline-flex h-16 items-center gap-4 rounded-full bg-navy pl-8 pr-3 text-lg font-semibold text-white transition-colors hover:bg-navy-mid"

@@ -29,7 +29,7 @@ function Nav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 ${
-        solid || open ? 'border-b border-line-dark bg-navy' : 'border-b border-transparent bg-transparent'
+        solid || open || pathname === '/get-started' ? 'border-b border-line-dark bg-navy' : 'border-b border-transparent bg-transparent'
       }`}
     >
       <Container className="flex h-16 items-center justify-between gap-6 lg:h-20">
