@@ -1,6 +1,6 @@
 DESIGN NOTE: FALCON INCENTIVES, HOME AND ASCENT
 
-Start: 19:00 IST    Finish: 20:26 IST    Live link: [link]
+Start: 19:00 IST    Finish: 20:26 IST    Live link: https://falcon-incentives-design.vercel.app/
 Built: Home (desktop and mobile), Ascent (desktop and mobile), and Get Started (the optional page). Built with React, Tailwind and Vite.
 
 
@@ -23,6 +23,8 @@ WHERE I CHANGED OR OVERRODE THE AI'S OUTPUT
 I focused on typography to bring the ideas forward, so a visitor sees what Falcon Incentives actually does at a glance. The AI's first output was text-heavy and looked much like the current site. It copied many of that site's elements. I overrode it with large type and far fewer words.
 
 I also replaced its tables with explainer graphs and illustrations that someone outside sales compensation can follow, backed by simple, to-the-point text. I found that simpler text works better than a text-heavy, detailed page: a senior buyer gets the point in seconds and can still check the numbers.
+
+On the Get Started page, I changed the usual contact form. A long form feels intimidating and often stops people from getting in touch at all. This one reads like a short note: you fill in your name, team, company and email inside one sentence. It feels more approachable, so a founder, a sales leader or anyone else is more likely to send a quick note.
 
 
 HOW THIS COMPARES WITH FALCONINCENTIVES.COM TODAY
