@@ -132,7 +132,7 @@ function Footer() {
         <Lines
           as="p"
           lines={['Falcon Incentives']}
-          className="display whitespace-nowrap text-center text-[17.4vw] leading-[0.82] tracking-[-0.05em] text-white"
+          className="display whitespace-nowrap text-center text-[16.9vw] leading-[0.82] tracking-[-0.05em] text-white"
           step={0}
         />
       </div>

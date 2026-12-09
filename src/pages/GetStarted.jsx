@@ -1,129 +1,232 @@
 import { useState } from 'react'
-import { Button, Check, Container } from '../components/ui.jsx'
+import { Check, Container } from '../components/ui.jsx'
+import { Lines, Reveal, draw, useInView } from '../components/motion.jsx'
 import { CONTACT_EMAIL } from '../content.js'
 
-const roles = [
-  'Sales operations / RevOps',
-  'Sales compensation / Total Rewards',
-  'Finance / FP&A',
-  'Sales leadership',
-  'Consulting firm',
-  'Other',
-]
+const roles = ['sales operations', 'sales compensation', 'finance', 'sales leadership', 'consulting', 'another team']
 const topics = ['Plan design', 'Plan diagnostics', 'Quota setting', 'Capacity planning', 'Payout administration', 'Ascent platform']
 const models = ['Your team runs it', 'Fully managed by us', 'Not sure yet']
 
-const next = [
-  { t: 'Your note reaches our team', d: `It goes to ${CONTACT_EMAIL}, read by people who work on sales compensation.` },
-  { t: 'We reply to set up a first call', d: 'We reply within [response time] with a few times that suit you.' },
-  { t: 'We talk through your plans', d: 'Your current plans, quota process and payout cycle, and what you want to change.' },
-]
-
-const field =
-  'mt-2 block w-full rounded-md border-0 bg-white px-3.5 py-3 text-[0.9375rem] text-navy ring-1 ring-inset ring-line-strong placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-gold'
-
 export default function GetStarted() {
-  const [sent, setSent] = useState(false)
+  const [sent, setSent] = useState(null)
+  return (
+    <>
+      <Hero />
+      <section id="form" className="scroll-mt-16 bg-cream py-24 sm:py-32">
+        <Container>{sent ? <Sent {...sent} /> : <Form onSent={setSent} />}</Container>
+      </section>
+      <NextSteps />
+    </>
+  )
+}
+
+/* ---------------------------------------------------------------- Hero */
+
+function Hero() {
+  return (
+    <section className="relative isolate flex min-h-[78svh] flex-col overflow-hidden bg-navy text-white">
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 [background-image:linear-gradient(rgb(255_255_255/0.035)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.035)_1px,transparent_1px)] [background-size:96px_96px] [mask-image:linear-gradient(to_bottom,transparent,black_35%,black_75%,transparent)]"
+      />
+      <Container className="flex flex-1 flex-col pb-8 pt-36 lg:pb-10 lg:pt-44">
+        <Lines
+          as="h1"
+          immediate
+          delay={120}
+          step={140}
+          className="display text-[3.4rem] sm:text-[5.5rem] lg:text-[min(8.6vw,8.75rem)]"
+          lines={['Start with', 'a conversation.']}
+          lineClass={['', 'lg:pl-[12vw] text-gold']}
+        />
+        <div className="mt-auto grid gap-6 border-t border-white/15 pt-6 sm:grid-cols-3 sm:items-end">
+          <Reveal immediate delay={600}><p className="text-white/70">A few short questions about your sales compensation.</p></Reveal>
+          <Reveal immediate delay={700}>
+            <p className="text-white/70">
+              Or write to{' '}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-white underline decoration-gold decoration-2 underline-offset-[6px]">{CONTACT_EMAIL}</a>
+            </p>
+          </Reveal>
+          <Reveal immediate delay={800} className="sm:text-right">
+            <a href="#form" className="inline-flex items-center gap-2 font-semibold text-white">
+              Begin
+              <svg viewBox="0 0 24 24" className="size-5 animate-bounce text-gold motion-reduce:animate-none" fill="none" aria-hidden>
+                <path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+          </Reveal>
+        </div>
+      </Container>
+    </section>
+  )
+}
+
+/* ---------------------------------------------------------------- Form: a sentence to complete */
+
+const blank =
+  'mx-1 inline-block max-w-full rounded-none border-0 border-b-2 border-navy/25 bg-transparent px-1 pb-0.5 align-baseline text-navy transition-colors placeholder:text-navy/30 focus:border-gold focus:outline-none focus:ring-0'
+
+function Blank({ label, width, ...rest }) {
+  return (
+    <label className="inline">
+      <span className="sr-only">{label}</span>
+      <input required className={blank} style={{ width }} {...rest} />
+    </label>
+  )
+}
+
+function Form({ onSent }) {
   const [picked, setPicked] = useState([])
+  const [model, setModel] = useState('')
+  const [role, setRole] = useState('')
   const toggle = (t) => setPicked((p) => (p.includes(t) ? p.filter((x) => x !== t) : [...p, t]))
 
   return (
-    <section className="relative isolate bg-cream">
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[31rem] bg-navy sm:h-[30rem] lg:h-[31rem]" />
-      <Container className="grid gap-12 pb-20 pt-28 sm:pb-28 sm:pt-36 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-16 lg:gap-y-0">
-        <div className="order-1 lg:order-none lg:col-start-1 lg:row-start-1">
-          <h1 className="display text-[2.75rem] text-white sm:text-[4rem]">Start a conversation about your sales compensation</h1>
-          <p className="mt-5 text-white/75 sm:text-lg">A few short questions. Tell us where you are, and we’ll come back to set up a call.</p>
-        </div>
+    <form
+      onSubmit={(e) => {
+        e.preventDefault()
+        const f = new FormData(e.currentTarget)
+        onSent({ name: String(f.get('name')).trim().split(' ')[0], email: f.get('email') })
+      }}
+    >
+      <Reveal>
+        <p className="display text-[2.125rem] leading-[1.35] text-navy sm:text-[3rem] lg:text-[3.75rem] lg:leading-[1.3]">
+          My name is <Blank label="Your name" name="name" autoComplete="name" placeholder="your name" width="9.5ch" />,
+          I work in{' '}
+          <label className="relative inline-block">
+            <span className="sr-only">Your team</span>
+            <select
+              required
+              name="role"
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              style={{ width: `${(role || 'your team').length * 0.43 + 1.5}em` }}
+              className={`${blank} cursor-pointer appearance-none pr-[1.1em] invalid:text-navy/30`}
+            >
+              <option value="" disabled>your team</option>
+              {roles.map((r) => <option key={r} value={r}>{r}</option>)}
+            </select>
+            <svg viewBox="0 0 20 20" className="pointer-events-none absolute bottom-[0.35em] right-1 size-[0.45em] text-gold" fill="none" aria-hidden>
+              <path d="M5 8l5 5 5-5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </label>{' '}
+          at <Blank label="Company" name="company" autoComplete="organization" placeholder="company" width="8ch" />.
+          You can reach me at <Blank label="Work email" name="email" type="email" autoComplete="email" placeholder="work email" width="12ch" />.
+        </p>
+      </Reveal>
 
-        <div className="order-3 lg:order-none lg:col-start-1 lg:row-start-2 lg:mt-20">
-          <h2 className="font-display text-[1.25rem]">What happens after you send it</h2>
-          <ol className="mt-6 space-y-7">
+      <div className="mt-16 grid gap-12 border-t border-navy/15 pt-10 lg:grid-cols-12 lg:gap-10">
+        <Reveal as="fieldset" className="lg:col-span-7">
+          <legend className="text-[0.9375rem] text-muted">I’d like to talk about</legend>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            {topics.map((t) => {
+              const on = picked.includes(t)
+              return (
+                <label
+                  key={t}
+                  className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-[0.9375rem] font-medium ring-1 ring-inset transition-all duration-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold ${
+                    on ? 'bg-navy text-white ring-navy' : 'bg-white text-navy ring-navy/20 hover:ring-navy/50'
+                  }`}
+                >
+                  <input type="checkbox" name="topics" value={t} checked={on} onChange={() => toggle(t)} className="sr-only" />
+                  <span className={`grid place-items-center overflow-hidden transition-all duration-300 ${on ? 'w-3.5 opacity-100' : 'w-0 opacity-0'}`}>
+                    <Check className="size-3.5 text-gold" />
+                  </span>
+                  {t}
+                </label>
+              )
+            })}
+          </div>
+        </Reveal>
+
+        <Reveal as="fieldset" delay={100} className="lg:col-span-5">
+          <legend className="text-[0.9375rem] text-muted">How you’d run it <span className="text-navy/40">· optional</span></legend>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            {models.map((m) => (
+              <label
+                key={m}
+                className={`inline-flex cursor-pointer items-center rounded-full px-5 py-2.5 text-[0.9375rem] font-medium ring-1 ring-inset transition-all duration-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold ${
+                  model === m ? 'bg-gold text-navy ring-gold' : 'bg-white text-navy ring-navy/20 hover:ring-navy/50'
+                }`}
+              >
+                <input type="radio" name="model" value={m} checked={model === m} onChange={() => setModel(m)} className="sr-only" />
+                {m}
+              </label>
+            ))}
+          </div>
+        </Reveal>
+      </div>
+
+      <Reveal className="mt-16 flex flex-col-reverse items-start justify-between gap-6 border-t border-navy/15 pt-10 sm:flex-row sm:items-center">
+        <p className="max-w-sm text-[0.9375rem] text-muted">We use these details only to reply to you.</p>
+        <button
+          type="submit"
+          className="group inline-flex h-16 items-center gap-4 rounded-full bg-navy pl-8 pr-3 text-lg font-semibold text-white transition-colors hover:bg-navy-mid"
+        >
+          Get Started
+          <span className="grid size-11 place-items-center rounded-full bg-gold text-navy transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" aria-hidden>
+              <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+        </button>
+      </Reveal>
+    </form>
+  )
+}
+
+/* ---------------------------------------------------------------- Sent */
+
+function Sent({ name, email }) {
+  return (
+    <div role="status" className="py-6">
+      <Lines
+        immediate
+        as="p"
+        className="display text-[3rem] text-navy sm:text-[4.5rem] lg:text-[6rem]"
+        lines={[`Thank you${name ? `, ${name}` : ''}.`, 'It’s on its way.']}
+        lineClass={['', 'lg:pl-[8vw] text-gold-ink']}
+      />
+      <Reveal immediate delay={500}>
+        <p className="mt-10 max-w-lg text-lg text-muted">
+          We’ll reply to <span className="font-semibold text-navy">{email}</span> to set up a first call. Here’s what happens next.
+        </p>
+      </Reveal>
+    </div>
+  )
+}
+
+/* ---------------------------------------------------------------- What happens next */
+
+const next = [
+  { t: 'Your note reaches our team', d: 'Read by people who work on sales compensation.' },
+  { t: 'We reply to set up a call', d: 'Within [response time], with a few times that suit you.' },
+  { t: 'We talk through your plans', d: 'Your plans, quota process and payout cycle, and what you want to change.' },
+]
+
+function NextSteps() {
+  const [ref, on] = useInView({ threshold: 0.35 })
+  return (
+    <section className="bg-navy py-24 text-white sm:py-32">
+      <Container>
+        <Lines className="display text-[3rem] sm:text-[4.5rem]" lines={['What happens next']} />
+        <div ref={ref} className="relative mt-16">
+          <svg aria-hidden viewBox="0 0 100 2" preserveAspectRatio="none" className="absolute left-0 top-[1.3rem] hidden h-[2px] w-full md:block">
+            <path d="M0,1 L100,1" pathLength="1" stroke="#C8932A" strokeOpacity="0.7" strokeWidth="1.5" style={draw(on, 150, 1800)} />
+          </svg>
+          <ol className="grid gap-12 md:grid-cols-3 md:gap-10">
             {next.map((n, i) => (
-              <li key={n.t} className="grid grid-cols-[2.25rem_1fr] gap-4">
-                <span className="num grid size-9 place-items-center rounded-full font-display text-sm font-semibold text-gold-ink ring-1 ring-inset ring-gold">{i + 1}</span>
-                <div>
-                  <p className="font-display text-lg font-semibold">{n.t}</p>
-                  <p className="mt-1 text-[0.9375rem] text-muted">{n.d}</p>
-                </div>
+              <li
+                key={n.t}
+                className="relative transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={{ opacity: on ? 1 : 0, transform: on ? 'none' : 'translateY(14px)', transitionDelay: `${300 + i * 500}ms` }}
+              >
+                <span className="relative grid size-11 place-items-center rounded-full bg-navy font-display text-lg font-semibold text-gold ring-1 ring-gold">{i + 1}</span>
+                <p className="display mt-8 text-[1.875rem] sm:text-[2.25rem]">{n.t}</p>
+                <p className="mt-3 max-w-xs text-white/60">{n.d}</p>
               </li>
             ))}
           </ol>
-        </div>
-
-        <div className="order-2 lg:order-none rounded-[12px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start bg-white p-6 shadow-lift ring-1 ring-line sm:p-10">
-          {sent ? (
-            <div role="status" className="py-10">
-              <span className="grid size-12 place-items-center rounded-full bg-navy text-white"><Check className="size-5" /></span>
-              <h2 className="mt-6 text-[2rem]">Sent to Falcon Incentives</h2>
-              <p className="mt-4 max-w-md text-muted">
-                Thank you. We’ll reply to the work email you gave us to set up a first call. If anything is urgent, write to{' '}
-                <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-navy underline decoration-gold underline-offset-4">{CONTACT_EMAIL}</a>.
-              </p>
-            </div>
-          ) : (
-            <form
-              onSubmit={(e) => {
-                e.preventDefault()
-                setSent(true)
-              }}
-              className="grid gap-6"
-            >
-              <div className="grid gap-6 sm:grid-cols-2">
-                <label className="text-[0.875rem] font-semibold">
-                  Full name
-                  <input required name="name" autoComplete="name" className={field} />
-                </label>
-                <label className="text-[0.875rem] font-semibold">
-                  Work email
-                  <input required type="email" name="email" autoComplete="email" className={field} />
-                </label>
-                <label className="text-[0.875rem] font-semibold">
-                  Company
-                  <input required name="company" autoComplete="organization" className={field} />
-                </label>
-                <label className="text-[0.875rem] font-semibold">
-                  Your role
-                  <select required name="role" defaultValue="" className={`${field} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 20 20%22><path d=%22M6 8l4 4 4-4%22 fill=%22none%22 stroke=%22%235A6A7E%22 stroke-width=%221.6%22/></svg>')] bg-[length:1.1rem] bg-[right_0.8rem_center] bg-no-repeat pr-10`}>
-                    <option value="" disabled>Choose one</option>
-                    {roles.map((r) => <option key={r}>{r}</option>)}
-                  </select>
-                </label>
-              </div>
-
-              <fieldset>
-                <legend className="text-[0.875rem] font-semibold">What would you like to talk about?</legend>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {topics.map((t) => {
-                    const on = picked.includes(t)
-                    return (
-                      <label key={t} className={`cursor-pointer rounded-md px-3.5 py-2 text-[0.875rem] ring-1 ring-inset transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold ${on ? 'bg-navy text-white ring-navy' : 'bg-white ring-line-strong hover:ring-navy/50'}`}>
-                        <input type="checkbox" name="topics" value={t} checked={on} onChange={() => toggle(t)} className="sr-only" />
-                        {t}
-                      </label>
-                    )
-                  })}
-                </div>
-              </fieldset>
-
-              <fieldset>
-                <legend className="text-[0.875rem] font-semibold">How would you like to run it? <span className="font-normal text-muted">Optional</span></legend>
-                <div className="mt-3 grid gap-2 sm:grid-cols-3">
-                  {models.map((m) => (
-                    <label key={m} className="flex cursor-pointer items-center gap-3 rounded-md px-3.5 py-3 text-[0.875rem] ring-1 ring-inset ring-line-strong has-[:checked]:bg-gold-pale has-[:checked]:ring-gold has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold">
-                      <input type="radio" name="model" value={m} className="size-4 accent-[#0B1F3A]" />
-                      {m}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-
-              <div className="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-[0.8125rem] text-muted">We use these details only to reply to you.</p>
-                <Button type="submit" size="lg">Send to Falcon Incentives</Button>
-              </div>
-            </form>
-          )}
         </div>
       </Container>
     </section>
